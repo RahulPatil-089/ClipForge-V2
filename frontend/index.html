@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>ClipForge v0.0.2</title><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script></head>
+<body><div class="shell">
+<aside class="sidebar"><a class="brand" href="#studio"><span class="mark" aria-hidden="true">◩</span> ClipForge v0.0.2</a><nav aria-label="Workspace"><a href="#studio" aria-current="page">Dashboard</a><a href="#import-form">New project</a><a href="#ai-director">AI Director</a><a href="#projects">Project history <span id="project-count">0</span></a><a href="#music-library">Music library</a><a href="#sound-effects">Sound effects</a><a href="#editing-presets">Editing presets</a><a href="#thumbnail-studio">Thumbnail studio</a><a href="#generated-clips">Generated clips</a><a href="#storage-manager">Storage manager</a><a href="#import-settings">Settings</a></nav><section class="storage" id="storage-manager"><div class="side-label">Storage on D:</div><strong id="storage-used">—</strong><small id="storage-details"></small><small id="space-free"></small><button id="clean" class="quiet">Clean temporary files</button></section><div class="local"><span></span> Local CPU processing</div></aside>
+<main id="studio"><header class="mast"><span>Workspace / Studio</span><span id="connection">Connecting…</span></header><section class="intro"><h1>Clipping studio<span>.</span></h1><p>Find the best moments in long videos and export them as vertical clips.</p></section>
+<section id="dashboard-metrics" aria-label="Project statistics">
+<div><span>Projects</span><strong id="metric-projects">0</strong></div>
+<div><span>Generated clips</span><strong id="metric-clips">0</strong></div>
+<div><span>Processing</span><strong id="metric-processing">Idle</strong></div>
+</section>
+<form id="import-form"><section class="panel import"><div class="panel-head"><div><h2>Import video</h2><p>Choose a local video or an authorized YouTube link.</p></div><div class="tabs" role="group" aria-label="Source"><button type="button" data-source="local" aria-pressed="true">Local file</button><button type="button" data-source="youtube" aria-pressed="false">YouTube</button></div></div>
+<div id="local-input"><label class="drop" id="drop" for="video-file"><span class="upload-icon" aria-hidden="true">↑</span><strong id="file-label">Drop a video here</strong><span>or browse files</span><small>MP4, MOV, MKV, WebM and more · up to 30 GB</small></label><input class="sr-only" id="video-file" type="file" multiple accept=".mp4,.mov,.mkv,.webm,.avi,.m4v,.ts,.mts,.flv,.wmv"></div>
+<div id="youtube-input" hidden><label>YouTube video URL<input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=…"></label><label class="check"><input type="checkbox" id="authorization"> I have permission to import this video.</label></div></section>
+<section class="panel preferences"><div class="panel-head"><div><h2>Clip settings</h2><p>Set the target duration, export quality, and detection mode.</p></div></div>
+<div class="settings" id="import-settings"></div><details id="ai-director"><summary>AI Director</summary><p>Choose an editing intensity and enable automatic editing before generating clips. Each clip lists the choices it applied.</p></details><div class="form-footer"><span id="import-note">One video at a time · MP4 export</span><button class="primary" id="generate" type="submit">Generate clips</button></div></section></form>
+<div id="notice" role="status"></div><section id="projects" class="project-section"><div class="section-head"><div><h2>Project history</h2><p>Review, trim, and download your clips.</p></div></div><div id="generated-clips"><div id="project-list"></div></div></section>
+<section id="music-library" class="project-section"><div class="section-head"><h2>Music library</h2><button type="button" id="starter-music">Add three starter loops</button></div>
+<form id="music-form" class="panel preferences"><div class="settings">
+<label>Audio file<input name="file" type="file" accept=".mp3,.wav,.flac,.ogg,.m4a" required></label>
+<label>Track name<input name="name" maxlength="500" required></label>
+<label>Artist<input name="artist" maxlength="500"></label>
+<label>Genre<input name="genre" maxlength="500"></label>
+<label>Mood<select name="mood" required></select></label>
+<label>BPM<input name="bpm" type="number" min="0" max="300" step=".1"></label>
+<label>Source<input name="source" maxlength="500" required></label>
+<label>License<input name="license" maxlength="500" required></label>
+<label>Attribution text<input name="attribution" maxlength="500"></label>
+<label>Allowed platforms<select name="platforms" multiple><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option></select></label>
+<label class="check"><input name="permitted" type="checkbox"> License permits use in an edited video</label>
+<label class="check"><input name="commercial" type="checkbox"> Commercial use permitted</label>
+<label class="check"><input name="unrestricted" type="checkbox"> No platform restrictions</label>
+</div><div class="form-footer"><span id="music-status" role="status"></span><button class="primary">Add track</button></div></form>
+<label>Filter music<input id="music-filter" type="search" placeholder="Name, artist, genre or mood"></label>
+<div id="music-tracks"></div></section>
+<section id="editing-presets" class="project-section"><div class="section-head"><h2>Editing presets</h2></div><form id="preset-form" class="panel preferences"><div class="settings">
+<label>Edit preset<select id="preset-choice"></select></label><label>Caption preset<select id="caption-choice"></select></label>
+<label>Custom preset name<input name="name" maxlength="60" required></label>
+</div><div class="form-footer"><button id="apply-preset" type="button">Apply edit preset</button><button id="apply-caption" type="button">Apply caption preset</button><button class="primary">Save current import settings</button></div><p id="preset-status" role="status"></p></form></section>
+<section id="sound-effects" class="project-section"><div class="section-head"><h2>Sound effects</h2></div><div id="sfx-tracks"></div></section><section id="thumbnail-studio" class="project-section"><div class="section-head"><h2>Thumbnail studio</h2></div>
+<p id="thumbnail-status" role="status">Choose Thumbnail on a generated clip.</p><form id="thumbnail-form" class="panel preferences" hidden>
+<div class="settings"><label>Suggested frame<select id="thumbnail-suggestions"></select></label>
+<label>Frame (seconds)<input name="time" type="number" min="0" step=".001" required></label>
+<label>Text<input name="text" maxlength="70"></label>
+<label>Font<select name="font"><option>Arial</option><option>Impact</option><option>Segoe UI</option></select></label>
+<label>Text color<input name="color" type="color" value="#ffffff"></label>
+<label>Outline width<input name="outline" type="number" value="4" min="0" max="12"></label>
+<label>Crop<select name="crop"><option value="vertical">Vertical</option><option value="square">Square</option><option value="landscape">Landscape</option></select></label>
+<label>Image format<select name="format"><option value="png">PNG</option><option value="jpg">JPEG</option></select></label></div>
+<div class="form-footer"><a id="thumbnail-download" class="button" hidden>Download image</a><button class="primary">Render thumbnail</button></div>
+<img id="thumbnail-image" alt="Rendered thumbnail preview" hidden></form></section></main></div>
+<dialog id="trim-dialog"><form id="trim-form"><div class="panel-head"><div><h2>Video editor</h2><p id="trim-info"></p></div><button id="close-trim" type="button" aria-label="Close">×</button></div><div id="editor-preview"><video id="editor-video" controls preload="metadata" playsinline></video>
+<div class="clip-actions"><button type="button" id="editor-compare">Show source</button><button type="button" id="editor-split">Split into two clips</button><button type="button" id="editor-undo">Undo</button><button type="button" id="editor-redo">Redo</button></div>
+<label>Timeline position <output id="editor-time">0.00 s</output><input id="editor-seek" type="range" min="0" max="0" step=".01" value="0"></label><div id="editor-tracks" aria-label="Timeline tracks"></div></div>
+<div class="settings trim-times"><label>Start (seconds)<input name="start" type="number" min="0" step=".001" required></label><label>End (seconds)<input name="end" type="number" min="0" step=".001" required></label></div><div class="settings" id="trim-settings"></div><details><summary>Correct transcript</summary><p id="transcript-status" role="status">Loading words</p><div id="transcript-words"></div></details><p id="trim-error" role="status"></p><div class="form-footer"><button type="button" id="cancel-trim">Keep current clip</button><button class="primary" type="submit">Render edit</button></div></form></dialog>
+</body></html>

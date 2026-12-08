@@ -1,0 +1,52 @@
+[
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "AB74F11752806E0AEF73139E4B8A41C9D0A1CCFA4B7C99FB9DC0A103B951FD55",
+        "Path":  "E:\\AI-Clipping\\clipforge\\.gitignore"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "0C8F3B4D3B9662BA6F866CF64E9E1693EBCDF7E5409D7F82D168D6F516F20240",
+        "Path":  "E:\\AI-Clipping\\clipforge\\app.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "6B135BCE33F66022B763B300EE3895D400EB9106696CD62E4BC4F87E991E2580",
+        "Path":  "E:\\AI-Clipping\\clipforge\\engine.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "E169110965B31BEE9188B31017BB79F51FF1A9D1889DA21B8C5CCF043902DF69",
+        "Path":  "E:\\AI-Clipping\\clipforge\\README.md"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "968D14C9B368BFD2EE8C449173302224BFA4F81A7A1BD5FCBBB22EF4CD60A33B",
+        "Path":  "E:\\AI-Clipping\\clipforge\\requirements.txt"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "B0EB298268DC3602A1195D2E4047FC1365DCFD1CD668801F8FE20CCBACA78B81",
+        "Path":  "E:\\AI-Clipping\\clipforge\\smoke.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "478E471A02D4DB7D6EC7B3FE76ED4AC04D5F6147F0A0B925F69E562596575A92",
+        "Path":  "E:\\AI-Clipping\\clipforge\\start.bat"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "799FE510C8ADA563A6739B04D05CAE2F8BB82B2F07BCA7BA899441853DE07204",
+        "Path":  "E:\\AI-Clipping\\clipforge\\web\\app.css"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "A49D8F516D07D6FC5E162679B6C72A81BD2F1124F3E404127E02B0181F6AFEC2",
+        "Path":  "E:\\AI-Clipping\\clipforge\\web\\app.js"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "A8ED0F008363223CF1716D31C31F5DD7C0611A501C00A33A34E405CD00C3FE5A",
+        "Path":  "E:\\AI-Clipping\\clipforge\\web\\index.html"
+    }
+]
